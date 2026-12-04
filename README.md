@@ -119,7 +119,7 @@ The canonical IR supports `workflow-orchestration`, `persistent-collaboration`, 
 
 ## Version and upstream policy
 
-- Package: `1.6.0`
+- Package: `1.7.0`
 - Canonical schema: `1.0.0`
 - IR: `1.0.0`
 - Adapter contract: `1.0.0`
@@ -147,7 +147,9 @@ The production distribution is pinned to `cceac68ea1d0ad198ef4b7b906cd2383758363
 - fixed-purpose child-process cancellation, bounded hard-kill escalation, and PID orphan detection;
 - spawned-process stdio framing and discovery;
 - clean client/server shutdown;
-- persisted workflow state, retry, review-gate, and artifact behavior;
+- persisted canonical workflow state with monotonic revisions and SHA-256 integrity;
+- rejection of running, failed, stale, partial, tampered, and provider-projected results as completed runs;
+- retry, review-gate, artifact, and isolated provider-projection behavior;
 - npm tarball content verification.
 
 CI repeats this on Node 20, 22, and 24 and fails on high-severity production dependency audit findings.

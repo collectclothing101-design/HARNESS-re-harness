@@ -10,6 +10,6 @@ export { validateVersionAuthority } from './release.js';
 export type { VersionAuthorityReport } from './release.js';
 export { verifyProtocolMatrix } from './protocol.js';
 export type { ProtocolMatrixReport, ProtocolProbe } from './protocol.js';
-export { WorkflowRunner } from './orchestrator.js';
-export type { ArtifactRecord, NodeHandler, NodeResult, NodeRunState, RunnerOptions, WorkflowRunState } from './orchestrator.js';
+export { acceptCompletedRun, projectWorkflowState, WorkflowRunner } from './orchestrator.js';
+export type { ArtifactRecord, NodeHandler, NodeResult, NodeRunState, RunnerOptions, WorkflowProjection, WorkflowRunState } from './orchestrator.js';
 

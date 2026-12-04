@@ -4,7 +4,9 @@ The canonical manifest is the only semantic input. Zod validation checks shape, 
 
 Configuration mutation is deliberately separate from compilation. The CLI installer compiles new project-local files and modifies existing configuration only through `TransactionalConfig`, which provides validate-before-commit, atomic replacement, backup, rollback, and idempotency. An installation receipt enumerates generated files so uninstall is scoped and deterministic.
 
-`WorkflowRunner` executes the canonical graph in topological order. Each transition is atomically persisted, retries are bounded, review gates require an explicit approval callback, and artifacts are recorded with their producing node. A failed or rejected run remains inspectable as a state document.
+`WorkflowRunner` executes the canonical graph in topological order. Each transition is atomically persisted as a `canonical-execution-state` envelope with a monotonic revision and SHA-256 content hash. Retries are bounded, review gates require an explicit approval callback, and artifacts are recorded with their producing node. A failed or rejected run remains inspectable but cannot pass `acceptCompletedRun`.
+
+Provider-facing conversation views are created with `projectWorkflowState`. They are deep-cloned `provider-projection` documents carrying the source run ID, revision, and hash, but deliberately omit the canonical `status` field. Only a canonical state re-read from the configured state directory can be accepted. Acceptance rejects invalid identities, stale revisions, hash mismatches, running or failed runs, incomplete nodes, and missing review approvals.
 
 ## Trust boundaries
 

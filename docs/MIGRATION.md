@@ -1,5 +1,11 @@
 # Migration from Python compatibility patches
 
+## Upgrade from 1.6.0 to 1.7.0
+
+The canonical manifest schema, IR, adapter contract, migration number, receipt schema, journal schema, and runtime dependency pins remain unchanged. Update the manifest's `packageVersion` to `1.7.0`, validate it, and run the acceptance suite.
+
+Workflow state files now use state schema 1 with `kind`, `revision`, `stateHash`, and `requiredReviews`. Existing 1.6.0 state files remain historical evidence but are intentionally not accepted by `acceptCompletedRun`; rerun the workflow under 1.7.0 to produce an acceptable canonical completion. Provider projections are display/integration views only and cannot be promoted back into canonical state.
+
 ## Upgrade from 1.5.0 to 1.6.0
 
 The canonical schema, IR, adapter contract, migration number, receipt schema, journal schema, and runtime dependency pins remain unchanged. Update the manifest's `packageVersion` to `1.6.0`, validate it, and run the acceptance suite.

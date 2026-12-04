@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.7.0 — 2026-11-27
+
+- Persist canonical workflow state with an explicit schema kind, monotonic revision, required-review set, and SHA-256 integrity hash.
+- Add `acceptCompletedRun` to re-read canonical state from disk and reject running, failed, stale, partial, tampered, or unapproved results.
+- Add deep-cloned provider projections that carry source identity but cannot be submitted to the canonical acceptance API.
+- Add regression fixtures proving interrupted state, rejected reviews, stale revisions, partial files, and provider-projection mutations cannot become success.
+
 ## 1.6.0 — 2026-11-20
 
 - Add a fixed-purpose bounded `harness_worker` probe that cannot execute caller-supplied commands.
