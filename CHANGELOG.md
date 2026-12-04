@@ -6,6 +6,7 @@
 - Add `acceptCompletedRun` to re-read canonical state from disk and reject running, failed, stale, partial, tampered, or unapproved results.
 - Add deep-cloned provider projections that carry source identity but cannot be submitted to the canonical acceptance API.
 - Add regression fixtures proving interrupted state, rejected reviews, stale revisions, partial files, and provider-projection mutations cannot become success.
+- Refresh the locked transitive `cross-spawn` dependency from 7.0.6 to 7.1.2 after the former became affected by Windows command- and argument-injection advisories.
 
 ## 1.6.0 — 2026-11-20
 
