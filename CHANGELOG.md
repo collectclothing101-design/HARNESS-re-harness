@@ -7,6 +7,7 @@
 - Add deep-cloned provider projections that carry source identity but cannot be submitted to the canonical acceptance API.
 - Add regression fixtures proving interrupted state, rejected reviews, stale revisions, partial files, and provider-projection mutations cannot become success.
 - Refresh the locked transitive `cross-spawn` dependency from 7.0.6 to 7.1.2 after the former became affected by Windows command- and argument-injection advisories.
+- Add a dependency-free Python raw-stdio client fixture and pin Python 3.14 in CI to verify negotiation, capability discovery, valid and invalid calls, unrelated-working-directory launch, and clean shutdown independently of the TypeScript MCP SDK client.
 
 ## 1.6.0 — 2026-11-20
 

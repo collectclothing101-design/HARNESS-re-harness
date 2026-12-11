@@ -146,6 +146,7 @@ The production distribution is pinned to `cceac68ea1d0ad198ef4b7b906cd2383758363
 - concurrent calls and abort propagation;
 - fixed-purpose child-process cancellation, bounded hard-kill escalation, and PID orphan detection;
 - spawned-process stdio framing and discovery;
+- dependency-free Python 3.14 raw-stdio initialization, tools/resources/prompts discovery, valid and invalid tool calls, unrelated-CWD launch, and clean shutdown;
 - clean client/server shutdown;
 - persisted canonical workflow state with monotonic revisions and SHA-256 integrity;
 - rejection of running, failed, stale, partial, tampered, and provider-projected results as completed runs;
